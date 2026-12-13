@@ -4,6 +4,10 @@ AI-powered lead scoring and WhatsApp follow-up system for coaching centres (Prob
 
 LeadPilot captures student enquiries, scores conversion likelihood with a scikit-learn Logistic Regression model, explains the top 3 scoring reasons, generates concise follow-up messages in **English**, **Tamil**, or **Tanglish** via the Gemini API, and ranks leads on an admin-protected counsellor dashboard with one-click WhatsApp outreach.
 
+**Live Demo:**
+- **Enquiry Form:** https://leadpilot-zmwx.onrender.com/
+- **Counsellor Dashboard:** https://leadpilot-zmwx.onrender.com/dashboard (Temporary access code: `admin123`)
+
 ---
 
 ## Architecture
@@ -29,7 +33,7 @@ Counsellor Dashboard (frontend/dashboard.html) ──▶ wa.me WhatsApp link + Q
 - **ML Lead Scoring & Explainability**: Predicts conversion probability (`0–100`), assigns `Hot` (≥ 70), `Warm` (40–69), or `Cold` (< 40), and extracts the top 3 feature contributions raising or lowering the score.
 - **Counsellor Priority Dashboard (`/dashboard`)**:
   - Protected by `x-admin-key` (never persisted across page loads).
-  - Auto-refreshes every 5 seconds with a **Top 5 / All Leads** toggle.
+  - Shows all leads sorted highest score to lowest by default, with a **Top 5** toggle and 5-second auto-refresh.
   - Generates `< 60`-word follow-up messages in **Tanglish**, **English**, or **Tamil** (with automatic template fallback if Gemini is unavailable).
   - Opens pre-filled WhatsApp chats via `wa.me` links, updates lead status (`new`, `contacted`, `enrolled`, `closed`), and includes a shareable **QR Code** for the enquiry page.
 
@@ -70,7 +74,6 @@ LeadPilot/
 │   ├── model.joblib      # Trained scikit-learn pipeline
 │   ├── metadata.json     # Dropdown categories, thresholds & metrics
 │   └── test_scoring.py   # Scoring & threshold unit tests
-├── main.py               # Root app re-export
 ├── render.yaml           # Render deployment config
 ├── requirements.txt
 ├── supabase_schema.sql   # SQL schema + RLS setup for Supabase
