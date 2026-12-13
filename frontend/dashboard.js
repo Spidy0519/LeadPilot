@@ -8,7 +8,7 @@
   ];
 
   let adminKey = "";
-  let showTopFiveOnly = true;
+  let showTopFiveOnly = false;
   let pollTimerId = null;
   const selectedLangById = new Map();
 
@@ -338,15 +338,16 @@
 
   async function fetchLeads() {
     if (!getAdminKey()) return false;
-    const limit = showTopFiveOnly ? 5 : 50;
+    const url = showTopFiveOnly ? "/api/leads?limit=5" : "/api/leads";
     try {
-      const resp = await apiFetch(`/api/leads?limit=${limit}`);
+      const resp = await apiFetch(url);
       if (!resp.ok) {
         const err = await resp.json().catch(() => ({}));
         showDashboardError(err.detail || "Unable to fetch leads.");
         return false;
       }
       const leads = await resp.json();
+      leads.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
       showDashboardError("");
       renderLeads(leads);
       refreshStatus.textContent = `Updated ${new Date().toLocaleTimeString()}`;
@@ -414,7 +415,9 @@
 
   limitToggleBtn.addEventListener("click", () => {
     showTopFiveOnly = !showTopFiveOnly;
-    limitToggleBtn.textContent = showTopFiveOnly ? "Showing: Top 5" : "Showing: All (up to 50)";
+    limitToggleBtn.textContent = showTopFiveOnly
+      ? "Showing: Top 5"
+      : "Showing: All (High → Low)";
     fetchLeads();
   });
 
