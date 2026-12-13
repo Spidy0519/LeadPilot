@@ -107,7 +107,7 @@ def _handle_db_error(exc: Exception) -> HTTPException:
     )
 
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health_check() -> dict[str, str]:
     """Liveness check endpoint."""
     return {"status": "ok"}
@@ -224,12 +224,12 @@ def patch_lead_status(
 
 
 if FRONTEND_DIR.exists():
-    @app.get("/", include_in_schema=False)
+    @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
     def serve_enquiry_page() -> FileResponse:
         return FileResponse(FRONTEND_DIR / "index.html")
 
-    @app.get("/dashboard", include_in_schema=False)
-    @app.get("/dashboard.html", include_in_schema=False)
+    @app.api_route("/dashboard", methods=["GET", "HEAD"], include_in_schema=False)
+    @app.api_route("/dashboard.html", methods=["GET", "HEAD"], include_in_schema=False)
     def serve_dashboard_page() -> FileResponse:
         return FileResponse(FRONTEND_DIR / "dashboard.html")
 

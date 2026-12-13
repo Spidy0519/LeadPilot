@@ -83,6 +83,7 @@ class TestLeadPilotAPI(unittest.TestCase):
         health = self.client.get("/api/health")
         self.assertEqual(health.status_code, 200)
         self.assertEqual(health.json(), {"status": "ok"})
+        self.assertEqual(self.client.head("/api/health").status_code, 200)
 
         meta = self.client.get("/api/meta")
         self.assertEqual(meta.status_code, 200)
@@ -93,6 +94,7 @@ class TestLeadPilotAPI(unittest.TestCase):
         index_resp = self.client.get("/")
         self.assertEqual(index_resp.status_code, 200)
         self.assertIn("LeadPilot", index_resp.text)
+        self.assertEqual(self.client.head("/").status_code, 200)
 
         dash_resp = self.client.get("/dashboard")
         self.assertEqual(dash_resp.status_code, 200)
