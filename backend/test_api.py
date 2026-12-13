@@ -99,6 +99,8 @@ class TestLeadPilotAPI(unittest.TestCase):
         dash_resp = self.client.get("/dashboard")
         self.assertEqual(dash_resp.status_code, 200)
         self.assertIn("Counsellor Dashboard", dash_resp.text)
+        self.assertEqual(self.client.get("/dashboard/").status_code, 200)
+        self.assertEqual(self.client.get("/favicon.ico").status_code, 200)
 
         for asset in ("/style.css", "/form.js", "/dashboard.js"):
             asset_resp = self.client.get(asset)

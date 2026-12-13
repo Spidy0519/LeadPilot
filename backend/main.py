@@ -11,7 +11,7 @@ from typing import Any, Literal
 
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, status
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
@@ -223,12 +223,24 @@ def patch_lead_status(
     return updated
 
 
+FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+    '<rect width="64" height="64" rx="14" fill="#2563eb"/>'
+    '<path d="M20 18h8v20h16v8H20z" fill="#ffffff"/>'
+    "</svg>"
+)
+
 if FRONTEND_DIR.exists():
+    @app.api_route("/favicon.ico", methods=["GET", "HEAD"], include_in_schema=False)
+    def serve_favicon() -> Response:
+        return Response(content=FAVICON_SVG, media_type="image/svg+xml")
+
     @app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
     def serve_enquiry_page() -> FileResponse:
         return FileResponse(FRONTEND_DIR / "index.html")
 
     @app.api_route("/dashboard", methods=["GET", "HEAD"], include_in_schema=False)
+    @app.api_route("/dashboard/", methods=["GET", "HEAD"], include_in_schema=False)
     @app.api_route("/dashboard.html", methods=["GET", "HEAD"], include_in_schema=False)
     def serve_dashboard_page() -> FileResponse:
         return FileResponse(FRONTEND_DIR / "dashboard.html")
