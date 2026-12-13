@@ -1,0 +1,12 @@
+.env
+.env.example
+.git
+__pycache__/
+*.py[cod]
+ml/Leads X Education.csv
+ml/Lead_Scoring.csv
+ml/train.py
+ml/test_scoring.py
+backend/test_api.py
+LeadPilot_Plan.md
+supabase_schema.sql
