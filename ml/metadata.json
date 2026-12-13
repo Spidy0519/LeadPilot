@@ -1,0 +1,62 @@
+{
+  "dataset": "Leads X Education.csv",
+  "total_rows": 9240,
+  "train_rows": 7392,
+  "test_rows": 1848,
+  "conversion_rate": 0.3854,
+  "features": {
+    "categorical": [
+      "Lead Source",
+      "What is your current occupation"
+    ],
+    "numeric": [
+      "TotalVisits",
+      "Total Time Spent on Website",
+      "Page Views Per Visit"
+    ]
+  },
+  "categories": {
+    "Lead Source": [
+      "Google",
+      "Direct Traffic",
+      "Olark Chat",
+      "Organic Search",
+      "Reference",
+      "Welingak Website",
+      "Referral Sites",
+      "Facebook",
+      "bing",
+      "google",
+      "Click2call",
+      "Live Chat",
+      "Social Media",
+      "Press_Release",
+      "Pay per Click Ads",
+      "blog",
+      "WeLearn",
+      "welearnblog_Home",
+      "youtubechannel",
+      "testone",
+      "NC_EDM"
+    ],
+    "What is your current occupation": [
+      "Unemployed",
+      "Working Professional",
+      "Student",
+      "Other",
+      "Housewife",
+      "Businessman"
+    ]
+  },
+  "thresholds": {
+    "hot": 70,
+    "warm": 40
+  },
+  "metrics": {
+    "roc_auc": 0.8462,
+    "accuracy": 0.783,
+    "converted_precision": 0.7631,
+    "converted_recall": 0.6334,
+    "converted_f1": 0.6922
+  }
+}

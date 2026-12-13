@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadPilot — Course Enquiry</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>LeadPilot Academy</span>
+      </div>
+      <nav class="nav-links">
+        <a href="/dashboard">Counsellor Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Request Course &amp; Admission Details</h1>
+      <p>Share your details below and an admission counsellor will contact you with batch schedules and guidance.</p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Academy information">
+      <button type="button" class="tab-btn active" data-tab="overview">Overview</button>
+      <button type="button" class="tab-btn" data-tab="courses">Programs</button>
+      <button type="button" class="tab-btn" data-tab="support">Mentoring</button>
+    </div>
+
+    <div id="tabPanel" class="info-panel">
+      <strong>Focused Batches:</strong> Small-group classes with weekly mock tests, doubt-clearing sessions, and 1-on-1 study plans.
+    </div>
+
+    <section class="card">
+      <form id="enquiryForm" class="form-grid" novalidate>
+        <div class="field">
+          <label for="name">Full Name *</label>
+          <input id="name" name="name" type="text" placeholder="e.g., Aarav Kumar" required autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="phone">WhatsApp / Phone Number *</label>
+          <input id="phone" name="phone" type="tel" placeholder="e.g., 9876543210 or +919876543210" required autocomplete="tel" />
+        </div>
+
+        <div class="field">
+          <label for="course">Interested Course *</label>
+          <select id="course" name="course" required>
+            <option value="Python & Data Science">Python &amp; Data Science</option>
+            <option value="Full-Stack Web Development">Full-Stack Web Development</option>
+            <option value="NEET Coaching">NEET Coaching</option>
+            <option value="JEE Preparation">JEE Preparation</option>
+            <option value="UPSC Foundation">UPSC Foundation</option>
+            <option value="Spoken English & IELTS">Spoken English &amp; IELTS</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="occupation">What is your current occupation?</label>
+          <select id="occupation" name="occupation">
+            <option value="Select">Select</option>
+            <option value="Student">Student</option>
+            <option value="Unemployed">Unemployed</option>
+            <option value="Working Professional">Working Professional</option>
+            <option value="Businessman">Businessman</option>
+            <option value="Housewife">Housewife</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="lead_source">How did you hear about us?</label>
+          <select id="lead_source" name="lead_source">
+            <option value="Select">Select</option>
+            <option value="Google">Google</option>
+            <option value="Direct Traffic">Direct Traffic</option>
+            <option value="Organic Search">Organic Search</option>
+            <option value="Reference">Reference</option>
+            <option value="Referral Sites">Referral Sites</option>
+            <option value="Facebook">Facebook</option>
+            <option value="Social Media">Social Media</option>
+            <option value="Olark Chat">Olark Chat</option>
+            <option value="Live Chat">Live Chat</option>
+            <option value="Welingak Website">Welingak Website</option>
+            <option value="bing">bing</option>
+            <option value="blog">blog</option>
+            <option value="youtubechannel">youtubechannel</option>
+            <option value="Pay per Click Ads">Pay per Click Ads</option>
+            <option value="Press_Release">Press_Release</option>
+          </select>
+        </div>
+
+        <label class="checkbox-row">
+          <input id="consent" name="consent" type="checkbox" required />
+          <span>I agree to be contacted by the admission counsellor via phone or WhatsApp regarding this enquiry. *</span>
+        </label>
+
+        <button id="submitBtn" type="submit" class="btn btn-primary">Submit Enquiry</button>
+      </form>
+
+      <div id="formError" class="alert alert-error hidden" role="alert"></div>
+      <div id="formSuccess" class="alert alert-success hidden" role="status"></div>
+    </section>
+  </main>
+
+  <script src="/form.js"></script>
+</body>
+</html>

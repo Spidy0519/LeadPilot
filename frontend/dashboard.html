@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadPilot — Counsellor Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>LeadPilot Counsellor Dashboard</span>
+      </div>
+      <nav class="nav-links">
+        <a href="/">Enquiry Form</a>
+        <button id="toggleQrBtn" type="button" class="btn btn-secondary btn-sm hidden">Show QR Code</button>
+        <button id="logoutBtn" type="button" class="btn btn-secondary btn-sm hidden">Lock</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-wide">
+    <section id="authSection" class="card auth-card">
+      <h1 style="margin-top:0; font-size:1.35rem;">Admin Access Required</h1>
+      <p style="color:var(--muted); margin-top:0;">Enter your counsellor admin key to view prioritized leads and generate WhatsApp follow-ups.</p>
+      <form id="authForm" class="form-grid">
+        <div class="field">
+          <label for="adminKeyInput">Admin Key</label>
+          <input id="adminKeyInput" type="password" placeholder="Enter ADMIN_KEY" autocomplete="off" required />
+        </div>
+        <button id="authSubmitBtn" type="submit" class="btn btn-primary">Unlock Dashboard</button>
+      </form>
+      <div id="authError" class="alert alert-error hidden" role="alert"></div>
+    </section>
+
+    <section id="dashboardSection" class="hidden">
+      <div id="qrPanel" class="card qr-panel hidden">
+        <div>
+          <h2 style="margin:0 0 0.35rem; font-size:1.15rem;">Scan to Open Enquiry Form</h2>
+          <p style="margin:0 0 0.65rem; color:var(--muted); font-size:0.9rem;">
+            Share this QR code with students or demo judges on mobile data.
+          </p>
+          <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+            <code id="enquiryUrlText" style="background:var(--surface-alt); padding:0.35rem 0.6rem; border-radius:8px; border:1px solid var(--border); font-size:0.85rem;"></code>
+            <button id="copyUrlBtn" type="button" class="btn btn-secondary btn-sm">Copy Link</button>
+          </div>
+          <div id="qrFallbackNote" class="hidden" style="margin-top:0.5rem; font-size:0.82rem; color:var(--muted);">
+            QR image requires internet access; you can still share the link above.
+          </div>
+        </div>
+        <img id="qrImage" class="qr-image" alt="Enquiry form QR code" />
+      </div>
+
+      <div class="dashboard-toolbar">
+        <div class="toolbar-group">
+          <button id="limitToggleBtn" type="button" class="btn btn-secondary btn-sm">Showing: Top 5</button>
+          <button id="refreshBtn" type="button" class="btn btn-secondary btn-sm">Refresh Now</button>
+        </div>
+        <div class="toolbar-group">
+          <span id="modelMetaPill" class="status-pill">Model ROC-AUC: --</span>
+          <span id="refreshStatus" class="status-pill">Auto-refresh: 5s</span>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Visible Leads</div>
+          <div id="statTotal" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Hot (&ge; 70)</div>
+          <div id="statHot" class="stat-value" style="color:var(--hot-text);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Warm (40–69)</div>
+          <div id="statWarm" class="stat-value" style="color:var(--warm-text);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Cold (&lt; 40)</div>
+          <div id="statCold" class="stat-value" style="color:var(--cold-text);">0</div>
+        </div>
+      </div>
+
+      <div id="dashboardError" class="alert alert-error hidden" role="alert"></div>
+      <div id="leadsList" class="leads-list"></div>
+    </section>
+  </main>
+
+  <script src="/dashboard.js"></script>
+</body>
+</html>
