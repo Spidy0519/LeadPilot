@@ -124,13 +124,19 @@ def get_metadata() -> dict[str, Any]:
 @app.post("/api/leads", status_code=status.HTTP_201_CREATED)
 def submit_lead(payload: LeadCreate) -> dict[str, Any]:
     """Score a new enquiry with ML and store it in Supabase."""
-    scoring_result = score_lead(
-        lead_source=payload.lead_source,
-        occupation=payload.occupation,
-        total_visits=payload.total_visits,
-        time_spent=payload.time_spent,
-        pages_per_visit=payload.pages_per_visit,
-    )
+    try:
+        scoring_result = score_lead(
+            lead_source=payload.lead_source,
+            occupation=payload.occupation,
+            total_visits=payload.total_visits,
+            time_spent=payload.time_spent,
+            pages_per_visit=payload.pages_per_visit,
+        )
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Lead scoring error: {exc}",
+        ) from exc
 
     record = {
         "name": payload.name,

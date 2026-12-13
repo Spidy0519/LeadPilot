@@ -2,6 +2,6 @@ services:
   - type: web
     name: leadpilot
     runtime: python
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r requirements.txt && python ml/train.py
     startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health

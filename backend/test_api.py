@@ -259,6 +259,20 @@ class TestLeadPilotAPI(unittest.TestCase):
         self.assertEqual(updated.status_code, 200)
         self.assertEqual(updated.json()["status"], "contacted")
 
+    def test_scoring_error_returns_json_500(self) -> None:
+        with patch("backend.main.score_lead", side_effect=RuntimeError("boom")):
+            resp = self.client.post(
+                "/api/leads",
+                json={
+                    "name": "Meena",
+                    "phone": "9876501234",
+                    "course": "UPSC",
+                    "consent": True,
+                },
+            )
+        self.assertEqual(resp.status_code, 500)
+        self.assertIn("Lead scoring error: boom", resp.json()["detail"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
