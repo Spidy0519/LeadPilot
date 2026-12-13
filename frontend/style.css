@@ -502,6 +502,39 @@ a:hover {
   margin: 3rem auto;
 }
 
+.judge-access-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #1e3a8a;
+}
+
+.judge-access-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  margin-bottom: 0.2rem;
+}
+
+.judge-access-code {
+  display: inline-block;
+  background: #ffffff;
+  border: 1px solid #93c5fd;
+  color: #0f172a;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  user-select: all;
+}
+
 @media (max-width: 600px) {
   .card,
   .lead-card {
